@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retail Sales Data Cleaning &amp; Analytics — Dashboard</title>
+<style>
+  :root { --navy:#1f3a5f; --teal:#0e7c7b; --orange:#e8833a; --bg:#f4f6f9;
+           --card:#ffffff; --text:#1f2937; --muted:#6b7280; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+          background:var(--bg); color:var(--text); }
+  header { background:linear-gradient(120deg,var(--navy),var(--teal));
+            color:#fff; padding:2.4rem 1.2rem 2rem; }
+  header h1 { margin:0 0 .4rem; font-size:clamp(1.5rem,3.4vw,2.3rem); }
+  header p { margin:.2rem 0; opacity:.92; max-width:62rem; }
+  header a { color:#ffd9b3; }
+  main { max-width:72rem; margin:0 auto; padding:1.4rem 1.2rem 3rem; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+           gap:1rem; margin:-2.6rem 0 1.6rem; position:relative; }
+  .card { background:var(--card); border-radius:12px; padding:1rem;
+           box-shadow:0 4px 16px rgba(31,58,95,.12); }
+  .label { font-size:.72rem; letter-spacing:.06em; text-transform:uppercase;
+            color:var(--muted); font-weight:700; }
+  .value { font-size:1.45rem; font-weight:800; color:var(--navy);
+            margin:.25rem 0 .1rem; word-break:break-word; }
+  .sub { font-size:.82rem; color:var(--muted); }
+  section { background:var(--card); border-radius:12px; padding:1.2rem;
+             margin-bottom:1.2rem; box-shadow:0 2px 10px rgba(31,58,95,.08); }
+  h2 { color:var(--navy); margin-top:0; }
+  img { width:100%; height:auto; border-radius:8px; }
+  .two { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+          gap:1.2rem; }
+  li { margin-bottom:.55rem; line-height:1.5; }
+  footer { text-align:center; color:var(--muted); padding:1.4rem; font-size:.9rem; }
+  footer a { color:var(--teal); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Retail Sales Data Cleaning &amp; Analytics</h1>
+  <p>End-to-end Python + SQL analytics project: a messy synthetic retail
+     dataset is cleaned with auditable rules, analysed for revenue, category,
+     city, payment and returns insights, and reported here.</p>
+  <p><strong>Note:</strong> the dataset is synthetic and generated for
+     portfolio demonstration; it does not describe a real business.</p>
+  <p>By <a href="https://www.linkedin.com/in/lokeshvarma73/">Lokeshvarma
+     Yallamraju</a> · <a href="#">GitHub repository</a>
+     <!-- TODO: replace # with the published repository URL --></p>
+</header>
+<main>
+  <div class="grid">
+<div class="card"><div class="label">Total Revenue</div><div class="value">₹3.33 crore</div><div class="sub">completed orders</div></div>
+<div class="card"><div class="label">Completed Orders</div><div class="value">5,331</div><div class="sub">2024-01-01 to 2025-12-31</div></div>
+<div class="card"><div class="label">Unique Customers</div><div class="value">1,618</div><div class="sub">excluding unknown</div></div>
+<div class="card"><div class="label">Avg Order Value</div><div class="value">₹6,244</div><div class="sub">per order</div></div>
+<div class="card"><div class="label">Return Rate</div><div class="value">6.4%</div><div class="sub">372 returned orders</div></div>
+<div class="card"><div class="label">Top Category</div><div class="value">Electronics</div><div class="sub">59.7% of revenue</div></div>
+<div class="card"><div class="label">Top City</div><div class="value">Hyderabad</div><div class="sub">20.1% of revenue</div></div>
+<div class="card"><div class="label">Best Month</div><div class="value">2025-11</div><div class="sub">₹26.44 lakh</div></div>
+  </div>
+  <section>
+    <h2>Key Insights</h2>
+    <ol>
+<li>Completed orders generated ₹3.33 crore from 5,331 orders by 1,618 known customers; average order value is ₹6,244.</li>
+<li>Electronics is the largest category with ₹1.99 crore (59.7% of revenue), followed by Home & Kitchen at 15.6%.</li>
+<li>Hyderabad leads city revenue at 20.1%; the top three cities (Hyderabad, Chennai, Bengaluru) together contribute 54.6% of revenue.</li>
+<li>Smartphone is the single biggest product by revenue (₹97.90 lakh, 29.4% of total).</li>
+<li>Revenue grew 17.2% in 2025 versus 2024 (₹1.80 crore vs ₹1.53 crore), with 2025-11 the strongest month at ₹26.44 lakh.</li>
+<li>Festive months (October-November) average ₹20.40 lakh per month versus ₹12.56 lakh in other months (62% higher), so inventory and campaigns should be planned around that peak.</li>
+<li>UPI is the most-used payment method by revenue (43.7% of known-payment revenue), ahead of Credit Card (18.5%).</li>
+<li>Overall return rate is 6.4% (372 orders, ₹22.85 lakh). Sports has the highest category return rate at 7.9%, making it the first place to investigate sizing/quality/description issues.</li>
+<li>The 1-10% discount band has the highest average order value (₹6,994), while the average discount across completed orders is 11.2%.</li>
+<li>Regular customers contribute the most revenue (51.5%) with an AOV of ₹6,373.</li>
+    </ol>
+  </section>
+  <section>
+    <h2>Revenue Trend</h2>
+    <img src="assets/monthly_revenue_trend.svg" alt="Monthly revenue trend chart">
+  </section>
+  <div class="two">
+    <section><h2>By Category</h2>
+      <img src="assets/revenue_by_category.svg" alt="Revenue by category chart"></section>
+    <section><h2>By City</h2>
+      <img src="assets/revenue_by_city.svg" alt="Revenue by city chart"></section>
+    <section><h2>Payment Methods</h2>
+      <img src="assets/payment_method_share.svg" alt="Payment method share chart"></section>
+    <section><h2>Returns</h2>
+      <img src="assets/return_rate_by_category.svg" alt="Return rate by category chart"></section>
+  </div>
+  <section>
+    <h2>How It Was Built</h2>
+    <p>Python (Pandas, NumPy, Matplotlib) for generation, cleaning and
+       analysis; SQLite + SQL for the query layer; OpenPyXL for the Excel
+       report; this page is a static dashboard suitable for GitHub Pages.
+       Cleaning rules and before/after counts are documented in the
+       repository README and data-quality report.</p>
+  </section>
+</main>
+<footer>Built by Lokeshvarma Yallamraju ·
+  <a href="https://www.linkedin.com/in/lokeshvarma73/">LinkedIn</a></footer>
+</body>
+</html>

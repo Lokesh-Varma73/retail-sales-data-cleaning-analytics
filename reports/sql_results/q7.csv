@@ -1,0 +1,5 @@
+customer_segment,orders,customers,revenue,avg_order_value,avg_discount_pct
+Regular,2688,1252,17131767.7,6373.43,11.34
+New,1517,913,9353425.01,6165.74,11.14
+Premium,1045,696,6356091.47,6082.38,10.96
+Unknown,81,78,446510.29,5512.47,11.04

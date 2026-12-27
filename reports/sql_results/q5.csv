@@ -1,0 +1,6 @@
+payment_method,orders,revenue,avg_order_value,order_share_pct,revenue_share_pct
+UPI,2156,14284296.1,6625.37,41.24,43.66
+Credit Card,1090,6046098.04,5546.88,20.85,18.48
+Cash on Delivery,768,5093269.49,6631.86,14.69,15.57
+Debit Card,793,4828156.17,6088.47,15.17,14.76
+Net Banking,421,2462054.84,5848.11,8.05,7.53

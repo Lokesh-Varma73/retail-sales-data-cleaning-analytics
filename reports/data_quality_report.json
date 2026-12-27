@@ -1,0 +1,75 @@
+{
+  "rows_raw": 6250,
+  "steps": [
+    {
+      "step": "Drop rows with missing/unparseable order_date",
+      "rows_before": 6250,
+      "rows_after": 6232,
+      "rows_removed": 18,
+      "note": ""
+    },
+    {
+      "step": "Drop exact duplicate rows",
+      "rows_before": 6232,
+      "rows_after": 6032,
+      "rows_removed": 200,
+      "note": ""
+    },
+    {
+      "step": "Drop duplicate order_id rows (keep first)",
+      "rows_before": 6032,
+      "rows_after": 5982,
+      "rows_removed": 50,
+      "note": ""
+    },
+    {
+      "step": "Drop missing/non-positive quantity",
+      "rows_before": 5982,
+      "rows_after": 5937,
+      "rows_removed": 45,
+      "note": "Returns use order_status, so negative quantity = data error."
+    },
+    {
+      "step": "Drop missing/non-positive unit_price",
+      "rows_before": 5937,
+      "rows_after": 5907,
+      "rows_removed": 30,
+      "note": ""
+    },
+    {
+      "step": "Drop discount_pct outside 0-70%",
+      "rows_before": 5907,
+      "rows_after": 5881,
+      "rows_removed": 26,
+      "note": "182 missing discounts treated as 0% before this check."
+    },
+    {
+      "step": "Drop rows with unrecognised order_status",
+      "rows_before": 5881,
+      "rows_after": 5881,
+      "rows_removed": 0,
+      "note": ""
+    },
+    {
+      "step": "Remove extreme unit-price outliers (per-product Q3 + 3*IQR)",
+      "rows_before": 5881,
+      "rows_after": 5849,
+      "rows_removed": 32,
+      "note": "Grouped by product so high-ticket items are not penalised for costing more than other categories."
+    }
+  ],
+  "age_median_imputed": 36.0,
+  "ages_imputed": 270,
+  "total_mismatch_rows": 249,
+  "rows_cleaned": 5849,
+  "rows_removed_total": 401,
+  "missing_after_cleaning": {},
+  "unknown_counts": {
+    "city": 148,
+    "payment_method": 113,
+    "customer_segment": 89,
+    "sales_channel": 60,
+    "gender": 89
+  },
+  "unknown_customer_rows": 117
+}
